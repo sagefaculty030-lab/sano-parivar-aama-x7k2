@@ -1,0 +1,28 @@
+<!doctype html><html lang="ne"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>🎵 गीत-संगीत</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#1e1b4b,#7c2d12);color:#fff;text-align:center;padding:18px}h1{font-size:44px;margin:8px}.sub{font-size:22px}h2{font-size:30px;margin:26px 0 10px}.btn{display:block;max-width:560px;margin:14px auto;padding:24px;border-radius:26px;font-size:30px;font-weight:900;color:#fff;border:0;width:100%;cursor:pointer;box-shadow:0 8px 24px #0006}.btn small{display:block;font-size:20px;font-weight:700;margin-top:4px}.playing{outline:6px solid #fde68a;animation:pulse 1s infinite alternate}@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.03)}}#stop{background:#dc2626;font-size:34px}.note{font-size:19px;opacity:.9}</style></head>
+<body><div style="font-size:64px">🎵🎶🎵</div><h1>गीत-संगीत</h1><div class="sub">सानो परिवारको लागि · बटन थिच्नुहोस्, गीत बज्छ</div>
+<div id="now" class="sub" style="min-height:34px;margin-top:12px"></div>
+<h2>🎤 गीत</h2>
+<button class="btn" style="background:#7c3aed" data-clip="old" data-name="पुराना गीत" data-src="https://live.itech.host/himalayaradio">🎤 पुराना गीत<small>नारायण गोपालको जमानाका गीत</small></button>
+<button class="btn" style="background:#15803d" data-clip="folk" data-name="लोक गीत" data-src="https://stream.hamropatro.com/8661">🌾 लोक गीत<small>रोधी · लोक भाका</small></button>
+<button class="btn" style="background:#db2777" data-clip="kalika" data-name="कालिका FM" data-src="https://streaming.softnep.net:10828/stream">💃 कालिका FM<small>गीत-संगीत</small></button>
+<button class="btn" style="background:#ea580c" data-clip="hits" data-name="हिट्स FM" data-src="https://usa15.fastcast4u.com/proxy/hitsfm912?mp=/1">🔥 हिट्स FM<small>नयाँ गीत</small></button>
+<h2>📰 समाचार</h2>
+<button class="btn" style="background:#2563eb" data-clip="kantipur" data-name="कान्तिपुर FM" data-src="https://radio-broadcast.ekantipur.com/stream">📰 कान्तिपुर FM<small>समाचार र गीत</small></button>
+<button class="btn" style="background:#b91c1c" data-clip="radionepal" data-name="रेडियो नेपाल" data-src="https://stream1.radionepal.gov.np/live/">🇳🇵 रेडियो नेपाल<small>राष्ट्रिय प्रसारण</small></button>
+<button class="btn" style="background:#374151" data-clip="bbc" data-name="BBC नेपाली" data-src="https://stream.live.vc.bbcmedia.co.uk/bbc_nepali_radio">🌍 BBC नेपाली<small>विश्व समाचार</small></button>
+<button class="btn" id="stop">⏹️ बन्द गर्नुहोस्</button>
+<div class="note">गीत बज्न केही सेकेन्ड लाग्न सक्छ। अर्को बटन थिचे त्यही बज्छ।</div>
+<script>
+let radio=new Audio();radio.preload='none';let voice=null,current=null;
+function speak(name){return new Promise(r=>{if(voice)voice.pause();voice=new Audio('audio/'+name+'.mp3');voice.onended=r;voice.onerror=r;voice.play().catch(r);});}
+document.querySelectorAll('.btn[data-src]').forEach(b=>b.onclick=async()=>{
+ document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
+ radio.pause();current=b;b.classList.add('playing');
+ document.getElementById('now').textContent='🎶 '+b.dataset.name+' बज्दैछ…';
+ await speak(b.dataset.clip);
+ if(current!==b)return;
+ radio.src=b.dataset.src;radio.play().catch(()=>{document.getElementById('now').textContent='फेरि थिच्नुहोस् है';});
+});
+document.getElementById('stop').onclick=async()=>{current=null;radio.pause();radio.removeAttribute('src');document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));document.getElementById('now').textContent='';await speak('stop');};
+</script></body></html>
