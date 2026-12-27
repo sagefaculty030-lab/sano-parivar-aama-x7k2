@@ -1,0 +1,23 @@
+name: Unzip upload
+on:
+  push:
+    paths:
+      - 'sano-parivar-upload.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o sano-parivar-upload.zip
+          rm sano-parivar-upload.zip
+          rm .github/workflows/unzip.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish light clock page and chaurasi page with audio"
+          git push
