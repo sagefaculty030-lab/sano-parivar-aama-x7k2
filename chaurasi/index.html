@@ -1,0 +1,32 @@
+<!doctype html><html lang="ne"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>🙏 बुबाको चौरासी</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#fff7e6,#ffe3ec);color:#431407;text-align:center;padding:18px}h1{font-size:42px;margin:10px}.sub{font-size:24px;font-weight:700}.card{background:#fff;border-radius:28px;padding:22px;margin:18px auto;max-width:560px;box-shadow:0 8px 30px #0002;cursor:pointer}.days{font-size:130px;font-weight:900;line-height:1;color:#c2410c}.label{font-size:34px;font-weight:800}.hint{font-size:20px;color:#7c2d12}.row{display:flex;gap:12px;justify-content:center}.unit{flex:1}.num{font-size:52px;font-weight:900}.arr{font-size:26px;font-weight:800;padding:20px;border-radius:24px;margin:14px auto;max-width:560px;color:#fff;cursor:pointer}.green{background:#15803d}.orange{background:#ea580c}.blue{background:#2563eb}.pink{background:#db2777}</style></head>
+<body><div style="font-size:64px">🙏🌳🙏</div><h1>बुबाको चौरासी</h1>
+<div class="sub">🌳 बुबा शालिक · ८४ वर्ष</div>
+<div class="sub">📍 बुटवल, लुम्बिनी प्रदेश</div>
+<div class="sub">🗓️ मार्च २१ · आइतबार</div>
+<div class="card" id="count" role="button" aria-label="दिन गन्ती सुन्न थिच्नुहोस्">
+<div class="days" id="days">…</div><div class="label">दिन बाँकी</div>
+<div class="row"><div class="unit"><div class="num" id="h">…</div>घण्टा</div><div class="unit"><div class="num" id="m">…</div>मिनेट</div><div class="unit"><div class="num" id="s">…</div>सेकेन्ड</div></div>
+<div class="hint">👆 थिच्नुहोस्, आवाजमा सुनिन्छ</div></div>
+<h2 style="font-size:32px">✈️ परिवार आउँदैछ</h2>
+<div class="arr green" data-clip="arrive-nirmal-kabita">🌱 कान्छो छोरा + 🌸 कान्छी छोरी<br>मार्च १५ मा नेपाल आइपुग्छन्</div>
+<div class="arr orange" data-clip="arrive-uday">🌈 माइलो छोरा उदय<br>टिकट काटिसक्यो ✈️</div>
+<div class="arr blue" data-clip="arrive-umesh">🦁 जेठो छोरा उमेश<br>मार्चको बीचतिर आउँछ</div>
+<div class="arr pink" data-clip="family">🏠 सबै परिवार बुटवलमा भेला हुन्छौं</div>
+<script>
+const dev='०१२३४५६७८९', ne=n=>String(n).split('').map(c=>dev[c]||c).join('');
+const target=new Date('2027-03-21T00:00:00+05:45');
+let daysLeft=0;
+function tick(){let diff=target-Date.now(); if(diff<0)diff=0;
+ daysLeft=Math.floor(diff/864e5);
+ document.getElementById('days').textContent=ne(daysLeft);
+ document.getElementById('h').textContent=ne(Math.floor(diff/36e5)%24);
+ document.getElementById('m').textContent=ne(Math.floor(diff/6e4)%60);
+ document.getElementById('s').textContent=ne(Math.floor(diff/1e3)%60);}
+tick();setInterval(tick,1000);
+let cur=null;
+function play(name){return new Promise(r=>{if(cur)cur.pause();cur=new Audio('audio/'+name+'.mp3');cur.onended=r;cur.onerror=r;cur.play().catch(r);});}
+async function seq(names){for(const n of names)await play(n);}
+document.getElementById('count').onclick=()=>{ if(daysLeft<=0)seq(['today','place']); else seq(['title','num-'+Math.min(daysLeft,99),'days-left','place']); };
+document.querySelectorAll('.arr').forEach(el=>el.onclick=()=>play(el.dataset.clip));
+</script></body></html>
